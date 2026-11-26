@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okasha Ahmed — Physics, NUST</title>
+<meta name="description" content="Okasha Ahmed, physics undergraduate at NUST, Islamabad. Theoretical and computational condensed matter physics: rhombohedral graphene, quantum Hall physics, many-body methods.">
+<meta property="og:title" content="Okasha Ahmed — Physics, NUST">
+<meta property="og:description" content="Theoretical and computational condensed matter physics: rhombohedral graphene, quantum Hall physics, many-body methods.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://okasha-ahmed-phys.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6.5v13L16 29 5 22.5v-13z' fill='none' stroke='%232457A6' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='3' r='2.6' fill='%232457A6'/%3E%3Ccircle cx='27' cy='22.5' r='2.6' fill='%232457A6'/%3E%3Ccircle cx='5' cy='22.5' r='2.6' fill='%232457A6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Fonts: Latin Modern (the LaTeX typeface), self-hosted ---------- */
+  @font-face{font-family:"LM Display";src:url(assets/fonts/lmroman17-regular.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"LM";src:url(assets/fonts/lmroman12-regular.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"LM";font-style:italic;src:url(assets/fonts/lmroman12-italic.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"LM";font-weight:700;src:url(assets/fonts/lmroman10-bold.woff2) format("woff2");font-display:swap}
+
+  :root{
+    --paper:#FCFCFD; --ink:#18202C; --muted:#5B6573; --faint:#8A93A1; --rule:#E3E6EB;
+    --accent:#2457A6; --accent-wash:#EEF3FB; --plot-bg:#FFFFFF;
+    --serif:"LM", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+    --display:"LM Display", "LM", Georgia, serif;
+    --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --paper:#13171E; --ink:#E5E8ED; --muted:#A0A8B5; --faint:#6F7886; --rule:#262C36;
+           --accent:#83A9E6; --accent-wash:#1A2230; --plot-bg:#181D25; }
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+  a:hover{text-decoration-color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  img{max-width:100%;height:auto;display:block}
+  .m{font-family:var(--serif);font-style:italic;font-size:1.08em;letter-spacing:.01em}
+  .m .up{font-style:normal}
+  sub,sup{line-height:0}
+
+  .page{max-width:1060px;margin:0 auto;padding:0 32px}
+
+  /* ---------- Top bar ---------- */
+  .top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0 0}
+  .top .home{font-family:var(--display);font-size:21px;color:var(--ink);text-decoration:none}
+  .top nav{display:flex;gap:26px;font-size:14.5px}
+  .top nav a{color:var(--muted);text-decoration:none}
+  .top nav a:hover{color:var(--ink)}
+
+  /* ---------- Hero ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:64px;align-items:center;padding:72px 0 80px}
+  .hero h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:1.02;letter-spacing:-.005em;margin:0 0 14px}
+  .hero .role{font-size:17px;color:var(--muted);margin:0 0 28px;max-width:30em}
+  .hero .bio{font-size:17.5px;line-height:1.66;margin:0 0 30px;max-width:33em}
+  .contact{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0;padding:0;list-style:none;font-size:15px;font-weight:500}
+  .contact a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink)}
+  .contact a:hover{color:var(--accent)}
+  .contact svg{width:17px;height:17px;fill:currentColor;flex:none}
+  .contact .cv{color:#fff;background:var(--accent);padding:7px 14px;border-radius:6px}
+  .contact .cv:hover{color:#fff;filter:brightness(1.08)}
+  @media (prefers-color-scheme:dark){ .contact .cv{color:#0f1420} .contact .cv:hover{color:#0f1420} }
+
+  /* ---------- Interactive figure ---------- */
+  .bands{margin:0;min-width:0}
+  .bands .plot{background:var(--plot-bg);border:1px solid var(--rule);border-radius:10px;padding:14px 14px 10px}
+  .bands canvas{display:block;width:100%;height:340px}
+  .controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;margin-top:12px;font-size:14px}
+  .controls label{color:var(--muted)}
+  .controls output{font-family:var(--serif);font-size:15.5px;min-width:5.6em;text-align:right;font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+  .layers{display:flex;gap:4px}
+  .layers button{font:500 13.5px var(--sans);color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:5px;width:32px;height:28px;cursor:pointer}
+  .layers button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .bands figcaption{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:12px}
+  .bands figcaption b{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:14.5px}
+
+  /* ---------- Sections: heading in a left gutter, content on the right ---------- */
+  .sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;padding:56px 0;border-top:1px solid var(--rule)}
+  .sec > h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.2;margin:0;position:sticky;top:24px;align-self:start}
+  .body{max-width:720px}
+  .body > :first-child{margin-top:0}
+  .body p{margin:0 0 14px}
+  h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.28;margin:0 0 6px}
+  .who{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.55}
+
+  .interests{columns:2;column-gap:36px;margin:0 0 40px;padding:0;list-style:none}
+  .interests li{break-inside:avoid;padding:7px 0 7px 18px;position:relative;border-bottom:1px solid var(--rule)}
+  .interests li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:9px;background:var(--accent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .interests .newish{color:var(--muted)}
+
+  .thesis{border-left:3px solid var(--accent);padding:4px 0 4px 24px}
+  .progress{list-style:none;margin:16px 0 0;padding:0}
+  .progress li{position:relative;padding:3px 0 3px 26px}
+  .progress li::before{position:absolute;left:0;top:3px;font-family:var(--serif);font-size:16px;color:var(--accent)}
+  .progress .done::before{content:"\2713"}
+  .progress .next::before{content:"\25CB";color:var(--faint)}
+  .progress .next{color:var(--muted)}
+
+  /* ---------- Projects ---------- */
+  .project{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid var(--rule)}
+  .project:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .project figure{margin:0}
+  .project .shot{display:block;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:6px}
+  .project figcaption{font-size:12.5px;color:var(--faint);margin-top:7px;line-height:1.45}
+  .tools{font-size:13.5px;color:var(--muted);margin:10px 0 10px}
+  .plinks{display:flex;gap:20px;font-size:15px;font-weight:500}
+
+  /* ---------- Education / news ---------- */
+  dl.facts{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 18px;margin:14px 0 0}
+  dl.facts dt{color:var(--muted);font-size:14.5px}
+  dl.facts dd{margin:0}
+  .news{list-style:none;margin:0;padding:0}
+  .news li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:9px 0;border-bottom:1px solid var(--rule)}
+  .news li:last-child{border-bottom:0}
+  .news time{font-family:var(--serif);color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+  .duo h3{font-size:19px;margin-bottom:10px}
+  .duo ul{margin:0;padding-left:18px}
+  .duo li{margin:0 0 6px}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 56px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding:48px 0 56px}
+    .sec{grid-template-columns:minmax(0,1fr);gap:20px;padding:44px 0}
+    .sec > h2{position:static}
+  }
+  @media (max-width:600px){
+    .page{padding:0 20px}
+    .top nav{gap:16px;font-size:14px}
+    .top nav .opt{display:none}
+    .hero h1{font-size:46px}
+    .bands canvas{height:280px}
+    .controls{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:13.5px}
+    .controls label{grid-column:1/-1;margin-top:4px}
+    .controls output{min-width:0}
+    .layers{gap:3px}
+    .layers button{width:28px}
+    .interests,.duo{columns:1;grid-template-columns:1fr}
+    .project{grid-template-columns:1fr;gap:16px}
+    dl.facts{grid-template-columns:1fr;gap:2px}
+    dl.facts dd{margin-bottom:10px}
+    .news li{grid-template-columns:1fr;gap:0}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <a class="home" href="#">Okasha Ahmed</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a class="opt" href="#education">Education</a>
+      <a class="opt" href="#news">News</a>
+      <a href="assets/Okasha_Ahmed_CV.pdf">CV</a>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <h1>Okasha Ahmed</h1>
+      <p class="role">Physics undergraduate at the National University of Sciences and Technology (NUST), Islamabad</p>
+      <p class="bio">
+        I work on theoretical and computational condensed matter physics. My thesis asks how spin–orbit
+        coupling from a WSe<sub>2</sub> substrate changes the correlated phases of rhombohedral multilayer
+        graphene, where electrons are so slow that their interactions take over. I enjoy taking a Hamiltonian
+        from a derivation on paper to working code, and I am applying for MSc programmes in condensed matter
+        physics.
+      </p>
+      <ul class="contact">
+        <li><a class="cv" href="assets/Okasha_Ahmed_CV.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3zM5 18h14v2H5z"/></svg>Download CV</a></li>
+        <li><a href="https://github.com/okasha-ahmed-phys">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 8.36 22.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/okashaahmed/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></li>
+        <li><a href="mailto:okasha2005ahmed@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>okasha2005ahmed@gmail.com</a></li>
+      </ul>
+    </div>
+
+    <!-- Interactive band structure: computed live from the model in the thesis -->
+    <figure class="bands" id="bands">
+      <div class="plot">
+        <canvas id="bandCanvas" role="img" aria-label="Low-energy band structure of rhombohedral graphene. Energy against momentum; the two central bands are very flat near zero momentum.">
+          Low-energy bands of rhombohedral multilayer graphene.
+        </canvas>
+        <div class="controls">
+          <label for="field">Displacement field</label>
+          <input type="range" id="field" min="0" max="80" step="1" value="0" aria-describedby="fieldOut">
+          <output id="fieldOut" for="field"><span class="m">U</span> = 0 meV</output>
+          <label id="layersLabel">Layers</label>
+          <div class="layers" role="group" aria-labelledby="layersLabel">
+            <button type="button" data-n="2" aria-pressed="false">2</button>
+            <button type="button" data-n="3" aria-pressed="false">3</button>
+            <button type="button" data-n="4" aria-pressed="true">4</button>
+            <button type="button" data-n="5" aria-pressed="false">5</button>
+            <button type="button" data-n="6" aria-pressed="false">6</button>
+          </div>
+          <output id="gapOut">gap 0.0 meV</output>
+        </div>
+      </div>
+      <figcaption>
+        <b>Fig. 1.</b> Low-energy bands of ABC-stacked (rhombohedral) graphene near the <span class="m">K</span> valley,
+        calculated live in your browser from the Slonczewski–Weiss–McClure model with nearest-neighbour hoppings
+        <span class="m">γ</span><sub>0</sub> and <span class="m">γ</span><sub>1</sub>. With <span class="m">N</span> layers the two central
+        bands disperse as <span class="m">E</span> ∝ <span class="m">k<sup>N</sup></span>, so they flatten as layers are added.
+        A displacement field opens a gap. Drag the slider to try it.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="sec" id="research">
+    <h2>Research</h2>
+    <div class="body">
+      <ul class="interests">
+        <li>Correlated phases in rhombohedral and moiré graphene</li>
+        <li>Spin–orbit proximity effects</li>
+        <li>Quantum Hall physics</li>
+        <li>Mean-field and field-theoretic many-body methods</li>
+        <li>Physics-informed machine learning</li>
+        <li class="newish">Quantum computing, which I am starting to learn</li>
+      </ul>
+
+      <div class="thesis">
+        <h3>Spin–orbit proximity effects in rhombohedral multilayer graphene</h3>
+        <p class="who">Undergraduate thesis, September 2026 to present<br>
+          Supervisor Dr. Ali Paracha (NUST); co-supervisor Dr. Muhammad Nauman Kakakhail (Prairie View A&amp;M University)</p>
+        <p>
+          In four-layer ABCA graphene the electrons on the outer layers have almost no kinetic energy, so Coulomb
+          repulsion dominates and the electrons spontaneously polarise their spin and valley. Experiments show that
+          a WSe<sub>2</sub> substrate, which adds Ising and Rashba spin–orbit coupling to the bottom layer, changes which
+          of these phases appears. We are writing a self-consistent Hartree–Fock code to map that phase diagram as a
+          function of displacement field.
+        </p>
+        <ul class="progress" aria-label="Progress">
+          <li class="done">Derived the 8 × 8 Slonczewski–Weiss–McClure Hamiltonian from monolayer tight binding</li>
+          <li class="done">Implemented the non-interacting bands in Python with a displacement field</li>
+          <li class="next">Add Ising and Rashba spin–orbit coupling on the bottom layer</li>
+          <li class="next">Build and converge the Hartree–Fock self-consistency loop</li>
+          <li class="next">Map the phases and compare with experiment</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="sec" id="projects">
+    <h2>Projects</h2>
+    <div class="body">
+
+      <!-- To add a project, copy one <article class="project"> block, edit the text and links,
+           and put its figure in assets/img/. Newest project first. -->
+      <article class="project">
+        <figure>
+          <a class="shot" href="https://github.com/okasha-ahmed-phys/graphene-quantum-hall-kwant"><img src="assets/img/qhe.png" alt="Hall conductivity of graphene showing plateaus at plus and minus 2 and 6" width="900" height="496"></a>
+          <figcaption>Hall (blue) and longitudinal (red) conductivity against Fermi energy.</figcaption>
+        </figure>
+        <div>
+          <h3>Quantum Hall effect in monolayer graphene</h3>
+          <p class="who">Research project, summer 2026, with Dr. Ali Paracha</p>
+          <p>A tight-binding simulation of a disordered six-terminal graphene Hall bar. It reproduces the
+             half-integer plateaus <span class="m">σ<sub>xy</sub></span> = ±2, ±6 <span class="m">e</span><sup>2</sup>/<span class="m">h</span>
+             that mark graphene's massless Dirac electrons, and the dissipation peaks between them.</p>
+          <p class="tools">Python, Kwant, Landauer–Büttiker transport</p>
+          <div class="plinks">
+            <a href="https://github.com/okasha-ahmed-phys/graphene-quantum-hall-kwant">Code</a>
+            <a href="https://github.com/okasha-ahmed-phys/graphene-quantum-hall-kwant/blob/main/report/graphene_qhe_report.pdf">Report (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <figure>
+          <a class="shot" href="https://github.com/okasha-ahmed-phys/pinns-deepxde"><img src="assets/img/pinns.png" alt="PINN solution of the nonlinear Schrödinger equation" width="900" height="692"></a>
+          <figcaption>Nonlinear Schrödinger equation: real part, imaginary part and amplitude.</figcaption>
+        </figure>
+        <div>
+          <h3>Physics-informed neural networks for PDEs</h3>
+          <p class="who">Research project, summer 2026, with Dr. Asif Farooq, together with T. Sajjad and N. A. Randhawa</p>
+          <p>Reproduced and analysed PINN solutions of the nonlinear Schrödinger, Allen–Cahn and Black–Scholes
+             equations and a Volterra integro-differential equation. The networks learn only from the equations
+             and their boundary conditions, and match reference solutions to relative errors of
+             10<sup>−3</sup>–10<sup>−4</sup>.</p>
+          <p class="tools">Python, DeepXDE, TensorFlow</p>
+          <div class="plinks">
+            <a href="https://github.com/okasha-ahmed-phys/pinns-deepxde">Code</a>
+            <a href="https://github.com/okasha-ahmed-phys/pinns-deepxde/tree/main/report">Reports</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <figure>
+          <a class="shot" href="https://github.com/okasha-ahmed-phys/grover-search-qiskit"><img src="assets/img/grover.png" alt="Grover success probability against number of iterations" width="900" height="450"></a>
+          <figcaption>Success probability against the number of Grover iterations.</figcaption>
+        </figure>
+        <div>
+          <h3>Grover's search algorithm in Qiskit</h3>
+          <p class="who">Quantum computing internship, February to June 2026, Quantum Computing and Information Lab, NUST</p>
+          <p>Built the phase-kickback oracle and diffusion operator from scratch. For three qubits the target is
+             found with probability 0.945 after two iterations, exactly as <span class="m">P</span>(<span class="m">k</span>) = sin<sup>2</sup>((2<span class="m">k</span> + 1)<span class="m">θ</span>) predicts.</p>
+          <p class="tools">Python, Qiskit, Qiskit Aer</p>
+          <div class="plinks">
+            <a href="https://github.com/okasha-ahmed-phys/grover-search-qiskit">Code</a>
+            <a href="https://github.com/okasha-ahmed-phys/grover-search-qiskit/blob/main/report/grover_report.pdf">Report (PDF)</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section class="sec" id="education">
+    <h2>Education</h2>
+    <div class="body">
+      <h3>B.S. Physics</h3>
+      <p class="who">National University of Sciences and Technology (NUST), School of Natural Sciences<br>September 2023 to June 2027 (expected)</p>
+      <dl class="facts">
+        <dt>CGPA</dt><dd>3.53 / 4.00</dd>
+        <dt>Coursework</dt><dd>Quantum Mechanics, Classical Mechanics, Electrodynamics, Statistical Mechanics, Thermodynamics, Solid State Physics, Quantum Information, Computational Physics, Mathematical Methods of Physics</dd>
+        <dt>This semester</dt><dd>Solid State Physics II, Particle Physics, Atomic and Molecular Physics, Special Relativity</dd>
+        <dt>Independent study</dt><dd>Quantum field theory methods for condensed matter: Green's functions and the Dyson–Schwinger equations</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= NEWS ================= -->
+  <section class="sec" id="news">
+    <h2>News</h2>
+    <div class="body">
+      <!-- Add the newest item at the top. -->
+      <ul class="news">
+        <li><time datetime="2026-11">Nov 2026</time><span>Finished deriving the SWMc Hamiltonian for ABCA tetralayer graphene.</span></li>
+        <li><time datetime="2026-11">Nov 2026</time><span>Co-organising Qiskit Fall Fest PLUS 2026 at NUST.</span></li>
+        <li><time datetime="2026-09">Sep 2026</time><span>Started my undergraduate thesis on rhombohedral multilayer graphene.</span></li>
+        <li><time datetime="2026-08">Aug 2026</time><span>Finished summer research projects on the graphene quantum Hall effect and on PINNs.</span></li>
+        <li><time datetime="2026-06">Jun 2026</time><span>Completed the quantum computing internship with a project on Grover's algorithm.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVITIES ================= -->
+  <section class="sec" id="activities">
+    <h2>Activities</h2>
+    <div class="body duo">
+      <div>
+        <h3>Science outreach</h3>
+        <ul>
+          <li>Co-organiser, Qiskit Fall Fest PLUS 2026, NUST</li>
+          <li>Media Director, NUST Physics and Astronomy Society, leading media and videography for events such as Space Week</li>
+          <li>Participant, IBM Qiskit Fall Fest 2025</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Leadership and service</h3>
+        <ul>
+          <li>Vice President, Al-Amaan Foundation, since 2024</li>
+          <li>Led fundraising supporting 63 children at Behishte Mustafa Orphanage, 2024</li>
+          <li>Volunteer, Al-Khidmat Foundation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Okasha Ahmed, Islamabad</span>
+    <span>Last updated November 2026</span>
+  </footer>
+</div>
+
+<script>
+/* Rhombohedral N-layer graphene, minimal SWMc model (γ0, γ1), K valley, momentum along k_x.
+   Basis (A1, B1, A2, B2, ...). Along k_y = 0 the Hamiltonian is real symmetric, so a Jacobi
+   eigenvalue solver is enough. Energies in meV, momentum in nm^-1. */
+(function(){
+  const HV = Math.sqrt(3)/2 * 0.246 * 3160;   // ħv = (√3/2) a γ0  ≈ 673 meV·nm
+  const G1 = 380;                               // γ1 interlayer dimer hopping, meV
+  const KMAX = 0.45, EMAX = 80, NK = 241;
+
+  function eigSym(A){                           // cyclic Jacobi; returns sorted eigenvalues
+    const n = A.length, a = A.map(r => r.slice());
+    for (let sweep = 0; sweep < 60; sweep++){
+      let off = 0;
+      for (let p = 0; p < n; p++) for (let q = p+1; q < n; q++) off += a[p][q]*a[p][q];
+      if (off < 1e-18) break;
+      for (let p = 0; p < n; p++) for (let q = p+1; q < n; q++){
+        if (Math.abs(a[p][q]) < 1e-14) continue;
+        const th = (a[q][q]-a[p][p])/(2*a[p][q]);
+        const t = Math.sign(th || 1)/(Math.abs(th)+Math.sqrt(th*th+1));
+        const c = 1/Math.sqrt(t*t+1), s = t*c;
+        for (let k = 0; k < n; k++){
+          const akp = a[k][p], akq = a[k][q];
+          a[k][p] = c*akp - s*akq; a[k][q] = s*akp + c*akq;
+        }
+        for (let k = 0; k < n; k++){
+          const apk = a[p][k], aqk = a[q][k];
+          a[p][k] = c*apk - s*aqk; a[q][k] = s*apk + c*aqk;
+        }
+      }
+    }
+    return a.map((r,i) => r[i]).sort((x,y) => x-y);
+  }
+
+  function hamiltonian(k, N, U){
+    const n = 2*N, H = Array.from({length:n}, () => new Array(n).fill(0));
+    for (let l = 0; l < N; l++){
+      const A = 2*l, B = 2*l+1, V = U*(l/(N-1) - 0.5);   // linear potential, U between outer layers
+      H[A][A] = H[B][B] = V;
+      H[A][B] = H[B][A] = HV*k;
+      if (l < N-1){ H[B][A+2] = H[A+2][B] = G1; }        // B_l – A_{l+1} dimer bond
+    }
+    return H;
+  }
+
+  function bands(N, U){
+    const ks = [], E = [];
+    for (let i = 0; i < NK; i++){
+      const k = -KMAX + 2*KMAX*i/(NK-1);
+      ks.push(k); E.push(eigSym(hamiltonian(k, N, U)));
+    }
+    return {ks, E};
+  }
+
+  const canvas = document.getElementById('bandCanvas');
+  const ctx = canvas.getContext('2d');
+  const slider = document.getElementById('field');
+  const fieldOut = document.getElementById('fieldOut');
+  const gapOut = document.getElementById('gapOut');
+  const buttons = document.querySelectorAll('.layers button');
+  let N = 4;
+
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  function draw(){
+    const U = +slider.value;
+    const {ks, E} = bands(N, U);
+    const dpr = window.devicePixelRatio || 1;
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+
+    const pad = {l:46, r:10, t:10, b:38};
+    const pw = W-pad.l-pad.r, ph = H-pad.t-pad.b;
+    const X = k => pad.l + (k+KMAX)/(2*KMAX)*pw;
+    const Y = e => pad.t + (EMAX-e)/(2*EMAX)*ph;
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule'), accent = css('--accent');
+    const serif = '"LM", "Latin Modern Roman", Georgia, serif';
+
+    // grid and ticks
+    ctx.lineWidth = 1; ctx.strokeStyle = rule; ctx.fillStyle = muted;
+    ctx.font = `13px ${serif}`;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let e = -80; e <= 80; e += 40){
+      ctx.beginPath(); ctx.moveTo(pad.l, Y(e)+.5); ctx.lineTo(W-pad.r, Y(e)+.5); ctx.stroke();
+      ctx.fillText(String(e).replace('-','−'), pad.l-8, Y(e));
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (let k = -0.4; k <= 0.41; k += 0.2){
+      const x = Math.round(X(k))+.5;
+      ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, H-pad.b); ctx.stroke();
+      ctx.fillText(k.toFixed(1).replace('-','−').replace('−0.0','0.0'), x, H-pad.b+6);
+    }
+    // axis labels
+    ctx.font = `italic 14px ${serif}`; ctx.fillStyle = ink;
+    ctx.fillText('k', pad.l+pw/2-22, H-17);
+    ctx.font = `13px ${serif}`; ctx.fillStyle = muted;
+    ctx.fillText('(nm⁻¹)', pad.l+pw/2+14, H-17);
+    ctx.save(); ctx.translate(12, pad.t+ph/2); ctx.rotate(-Math.PI/2);
+    ctx.font = `italic 14px ${serif}`; ctx.fillStyle = ink; ctx.fillText('E', -24, -6);
+    ctx.font = `13px ${serif}`; ctx.fillStyle = muted; ctx.fillText('(meV)', 10, -6);
+    ctx.restore();
+
+    // bands
+    ctx.save();
+    ctx.beginPath(); ctx.rect(pad.l, pad.t, pw, ph); ctx.clip();
+    const nb = 2*N;
+    for (let b = 0; b < nb; b++){
+      const central = (b === N-1 || b === N);
+      ctx.strokeStyle = central ? accent : muted;
+      ctx.lineWidth = central ? 2.4 : 1.2;
+      ctx.globalAlpha = central ? 1 : 0.55;
+      ctx.beginPath();
+      ks.forEach((k,i) => { const x = X(k), y = Y(E[i][b]); i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); });
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // gap readout
+    let gap = Infinity;
+    E.forEach(e => { gap = Math.min(gap, e[N]-e[N-1]); });
+    fieldOut.innerHTML = `<span class="m">U</span> = ${U} meV`;
+    gapOut.textContent = `gap ${gap.toFixed(1)} meV`;
+  }
+
+  slider.addEventListener('input', draw);
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    N = +btn.dataset.n;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    draw();
+  }));
+  new ResizeObserver(draw).observe(canvas);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  if (document.fonts) document.fonts.ready.then(draw);
+  draw();
+})();
+</script>
+</body>
+</html>
